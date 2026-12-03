@@ -54,10 +54,9 @@ for(const[s,v]of[['.name',t.label],['.child',t.child_name]]){const el=q(s);el.da
 q('.meta').textContent=(t.online?'Online':'Last seen '+t.seen)+(t.buddy?' · buddy '+t.buddy:'')+(t.app_version?' · app '+t.app_version:'');
 d.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('cur',+b.dataset.s===t.step));
 q('.soon').classList.toggle('lit',t.soon_step===t.step);q('.go').disabled=false}
-function askCode(msg){const g=document.getElementById('grid');g.innerHTML='<div class="empty"><b>'+msg+'</b><br><br><input id="codeIn" placeholder="Staff code" style="max-width:260px"> <button class="btn go" id="codeGo" style="flex:none;padding:9px 18px">Open</button></div>';
-const go=()=>{CODE=document.getElementById('codeIn').value.trim();try{localStorage.setItem('wpStaffCode',CODE)}catch(e){};loadT();loadA()};document.getElementById('codeGo').onclick=go;document.getElementById('codeIn').onkeydown=e=>{if(e.key==='Enter')go()}}
-async function loadT(){if(document.getElementById('codeIn'))return;try{const r=await api('&json=tablets');const g=document.getElementById('grid');
-if(!Array.isArray(r)){askCode(CODE?'That staff code didn\'t work. Check it and try again.':'Enter the staff code to see your iPads.');return}
+function askCode(msg){document.getElementById('grid').innerHTML='<div class="empty">Open this page from your Waypoint staff link.</div>'}
+async function loadT(){try{const r=await api('&json=tablets');const g=document.getElementById('grid');
+if(!Array.isArray(r)){askCode();return}
 if(!r.length){g.innerHTML='<div class="empty">No iPads yet. Open the app on an iPad.</div>';return}
 const have=new Map([...g.querySelectorAll('.card')].map(c=>[c.dataset.id,c]));g.querySelector('.empty')?.remove();
 r.forEach(t=>{let d=have.get(t.id);if(!d){d=card(t);g.appendChild(d)}have.delete(t.id);fill(d,t)});have.forEach(c=>c.remove())}catch(err){}}
