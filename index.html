@@ -28,7 +28,7 @@ input.name{font-weight:650;font-size:17px;border-color:transparent;padding:4px 6
 const API='https://bakqtwhbbtgyfaxyhtva.supabase.co/functions/v1/staff';
 let CODE=(new URLSearchParams(location.hash.slice(1)).get('code'))||(()=>{try{return localStorage.getItem('wpStaffCode')||''}catch(e){return ''}})();
 if(location.hash.includes('code=')){try{localStorage.setItem('wpStaffCode',CODE)}catch(e){};history.replaceState(null,'',location.pathname)}
-if(!CODE){CODE=(prompt('Staff code (ask your team lead):')||'').trim();try{localStorage.setItem('wpStaffCode',CODE)}catch(e){}}
+
 const STEPS=['Coming in','Nurse check','Waiting for the doctor','Doctor says hi','Maybe a test','Home time'];
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const api=(q,body)=>fetch(API+'?code='+encodeURIComponent(CODE)+q,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'}).then(r=>r.json());
@@ -54,11 +54,14 @@ for(const[s,v]of[['.name',t.label],['.child',t.child_name]]){const el=q(s);el.da
 q('.meta').textContent=(t.online?'Online':'Last seen '+t.seen)+(t.buddy?' · buddy '+t.buddy:'')+(t.app_version?' · app '+t.app_version:'');
 d.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('cur',+b.dataset.s===t.step));
 q('.soon').classList.toggle('lit',t.soon_step===t.step);q('.go').disabled=false}
-async function loadT(){try{const r=await api('&json=tablets');const g=document.getElementById('grid');
+function askCode(msg){const g=document.getElementById('grid');g.innerHTML='<div class="empty"><b>'+msg+'</b><br><br><input id="codeIn" placeholder="Staff code" style="max-width:260px"> <button class="btn go" id="codeGo" style="flex:none;padding:9px 18px">Open</button></div>';
+const go=()=>{CODE=document.getElementById('codeIn').value.trim();try{localStorage.setItem('wpStaffCode',CODE)}catch(e){};loadT();loadA()};document.getElementById('codeGo').onclick=go;document.getElementById('codeIn').onkeydown=e=>{if(e.key==='Enter')go()}}
+async function loadT(){if(document.getElementById('codeIn'))return;try{const r=await api('&json=tablets');const g=document.getElementById('grid');
+if(!Array.isArray(r)){askCode(CODE?'That staff code didn\'t work. Check it and try again.':'Enter the staff code to see your iPads.');return}
 if(!r.length){g.innerHTML='<div class="empty">No iPads yet. Open the app on an iPad.</div>';return}
 const have=new Map([...g.querySelectorAll('.card')].map(c=>[c.dataset.id,c]));g.querySelector('.empty')?.remove();
 r.forEach(t=>{let d=have.get(t.id);if(!d){d=card(t);g.appendChild(d)}have.delete(t.id);fill(d,t)});have.forEach(c=>c.remove())}catch(err){}}
-async function loadA(){try{const a=(await api('&json=alerts')).reverse();const el=document.getElementById('list');const u=a.filter(x=>x.level==='urgent'&&x.recent).length;
+async function loadA(){try{const a0=await api('&json=alerts');if(!Array.isArray(a0))return;const a=a0.reverse();const el=document.getElementById('list');const u=a.filter(x=>x.level==='urgent'&&x.recent).length;
 const b=document.getElementById('ab');b.hidden=!u;b.textContent=u;
 if(!a.length){el.innerHTML='<div class="empty">No alerts yet.</div>';return}
 el.innerHTML=a.map(x=>'<div class="a '+(x.level==='urgent'?'u':'n')+'"><span class="dot"></span><div><div class="t">'+e(x.title)+'</div><div class="m">'+(x.level==='urgent'?'Urgent: check on the child now':'Note')+' · '+e(x.tablet)+' · '+e(x.step)+' · with '+e(x.buddy)+'</div></div><span class="time">'+e(x.at)+'</span></div>').join('')}catch(err){}}
