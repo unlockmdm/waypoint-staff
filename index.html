@@ -109,7 +109,7 @@ function fill(d,t){
   const q=s=>d.querySelector(s);
   d.classList.toggle('on',t.online);d.classList.toggle('picked',picked.has(t.id));q('.pick').checked=picked.has(t.id);
   for(const[s,v]of[['.name',t.label],['.child',t.child_name]]){const el=q(s);el.dataset.v=v;if(document.activeElement!==el)el.value=v}
-  q('.meta').textContent=(t.waiting?'Waiting to start · ':'')+(t.online?'Online':'Offline, last seen '+t.seen)+(t.buddy&&!t.waiting?' · with '+t.buddy[0].toUpperCase()+t.buddy.slice(1):'');
+  q('.meta').textContent=(t.waiting?'Waiting to start · ':'')+(t.online?'Online':'Offline, last seen '+t.seen)+(t.buddy&&!t.waiting?' · with '+t.buddy[0].toUpperCase()+t.buddy.slice(1):'')+(!t.waiting&&t.online&&t.screen==='hello'?' · on the welcome screen (step shows when they reach the path)':'');
   q('.waitbox').hidden=!t.waiting;q('.live').hidden=!!t.waiting;
   d.querySelectorAll('.stop').forEach(b=>{const s=+b.dataset.s;b.classList.toggle('cur',s===t.step);b.classList.toggle('done',s<t.step)});
   q('.next').disabled=t.step>=5;q('.next').style.opacity=t.step>=5?.5:1;
