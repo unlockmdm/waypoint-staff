@@ -31,7 +31,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:point
 .kid{display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .kid span{font-size:13px;color:var(--mute);white-space:nowrap}
 .kid input{flex:1;min-width:0;font:700 16px Nunito,sans-serif;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
-.path{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:2px 0 14px}
+.path{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:2px 0 14px}
 .path::before{content:"";position:absolute;left:8%;right:8%;top:15px;height:4px;border-radius:2px;background:var(--line)}
 .stop{position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);font:600 11.5px/1.15 Nunito,sans-serif;text-align:center}
 .stop i{width:34px;height:34px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 14px 'Baloo 2';font-style:normal;color:var(--mute);transition:all .2s}
@@ -95,6 +95,8 @@ const API='https://bakqtwhbbtgyfaxyhtva.supabase.co/functions/v1/staff';
 let CODE=(new URLSearchParams(location.hash.slice(1)).get('code'))||(()=>{try{return localStorage.getItem('wpStaffCode')||''}catch(e){return ''}})();
 if(location.hash.includes('code=')){try{localStorage.setItem('wpStaffCode',CODE)}catch(e){};history.replaceState(null,'',location.pathname)}
 const STEPS=['Coming in','Nurse check','Waiting for doctor','Doctor says hi','Maybe a test','Home time'];
+// Step 1 (Nurse check) is no longer part of the visit path; numbers stay the same as the iPads'.
+const SHOWN=[0,2,3,4,5];
 const picked=new Set();
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -109,7 +111,7 @@ function card(t){
   <div class="meta"></div>
   <div class="waitbox"><p>Waiting to start. Type the child's first name, then Start.</p><div class="row"><input class="startname" maxlength="20" placeholder="First name (blank = Mia)"><button class="btn start">Start</button></div></div>
   <div class="live"><div class="kid"><span>Child</span><input class="child" maxlength="20" placeholder="First name"></div>
-  <div class="path">${STEPS.map((s,i)=>`<button class="stop" data-s="${i}"><i>${i+1}</i>${s}</button>`).join('')}</div>
+  <div class="path">${SHOWN.map((i,n)=>`<button class="stop" data-s="${i}"><i>${n+1}</i>${STEPS[i]}</button>`).join('')}</div>
   <div class="row"><button class="btn big next">Next step</button><button class="btn soon">Almost your turn</button><button class="btn reset">Reset</button></div></div>`;
   const q=s=>d.querySelector(s), id=t.id;
   q('.pick').onchange=e=>{e.target.checked?picked.add(id):picked.delete(id);syncBulk()};
