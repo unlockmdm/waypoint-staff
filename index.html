@@ -1,68 +1,135 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Waypoint Staff</title><meta name="robots" content="noindex"><style>
-:root{--bg:#F6F4FF;--card:#fff;--ink:#2E2A5A;--mute:#6B6890;--line:#E6E2F6;--acc:#6A57D9;--acc2:#EEEBFF;--red:#E5533B;--amber:#E9A23B;--green:#2E9E6A}
-@media (prefers-color-scheme:dark){:root{--bg:#16142A;--card:#221F3D;--ink:#EEEBFF;--mute:#A9A5CC;--line:#34305A;--acc:#9C8CFF;--acc2:#2D2852}}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,system-ui,sans-serif}
-header{position:sticky;top:0;background:var(--bg);padding:16px 16px 8px;z-index:2}main{max-width:900px;margin:0 auto;padding:0 16px 40px}
-h1{font-size:22px;margin:0}.tabs{display:flex;gap:8px;margin-top:12px}.tab{border:0;border-radius:999px;padding:8px 16px;font:600 15px inherit;background:var(--acc2);color:var(--ink);cursor:pointer}
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waypoint Staff</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1FD;--card:#fff;--ink:#2E2A5A;--mute:#6E6A92;--line:#E7E2F8;--acc:#6A57D9;--acc-soft:#EDE9FF;--green:#2E9E6A;--green-soft:#E3F5EC;--amber:#E39A2E;--amber-soft:#FFF3DF;--red:#E5533B;--done:#BDB7DD}
+@media (prefers-color-scheme:dark){:root{--bg:#15132A;--card:#211E3C;--ink:#EEEBFF;--mute:#A9A5CC;--line:#36315D;--acc:#9C8CFF;--acc-soft:#2D2852;--green-soft:#173628;--amber-soft:#3A2C14;--done:#4A4575}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Nunito,-apple-system,system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 120px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:18px 0 10px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:800 26px 'Baloo 2',sans-serif;margin:0;letter-spacing:.2px}
+.tabs{display:flex;gap:6px;margin-left:auto;background:var(--card);padding:5px;border-radius:999px;box-shadow:0 2px 10px rgba(46,42,90,.06)}
+.tab{border:0;border-radius:999px;padding:8px 18px;font:700 15px Nunito,sans-serif;background:none;color:var(--ink);cursor:pointer}
 .tab.on{background:var(--acc);color:#fff}.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;margin-left:6px}
-.sub{color:var(--mute);font-size:14px;margin:6px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card{background:var(--card);border-radius:16px;padding:14px;box-shadow:0 2px 10px rgba(46,42,90,.07)}
-.top{display:flex;align-items:center;gap:8px}.st{width:10px;height:10px;border-radius:50%;background:#B9B5D3;flex:none}.on .st{background:var(--green);box-shadow:0 0 0 4px rgba(46,158,106,.18)}
-.meta{color:var(--mute);font-size:12.5px;margin:2px 0 10px}label{display:block;font-size:12.5px;color:var(--mute);margin:8px 0 3px}
-input{width:100%;font:16px inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink)}
-input.name{font-weight:650;font-size:17px;border-color:transparent;padding:4px 6px;margin-left:-6px}input.name:focus,input.name:hover{border-color:var(--line)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}.steps button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:7px 4px;font:13px inherit;cursor:pointer;line-height:1.2}
-.steps button.cur{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:650}.row{display:flex;gap:8px;margin-top:10px}
-.btn{flex:1;border:0;border-radius:12px;padding:10px;font:650 14.5px inherit;cursor:pointer;background:var(--acc2);color:var(--ink)}.btn.go{background:var(--green);color:#fff}
-.btn.soon.lit{background:var(--amber);color:#fff}.x{border:0;background:transparent;color:var(--mute);margin-left:auto;cursor:pointer;font-size:13px}
-.a{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px}.dot{width:12px;height:12px;border-radius:50%;flex:none}
-.u .dot{background:var(--red);box-shadow:0 0 0 4px rgba(229,83,59,.18)}.n .dot{background:var(--amber)}.t{font-weight:650}.m{color:var(--mute);font-size:13px}.time{margin-left:auto;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
-.empty{color:var(--mute);background:var(--card);border-radius:14px;padding:18px;text-align:center}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s}.toast.show{opacity:1}
-</style></head><body><header><main style="padding:0"><h1>Waypoint staff</h1>
-<div class="tabs"><button class="tab on" data-v="ipads">iPads</button><button class="tab" data-v="alerts">Alerts<span class="badge" id="ab" hidden></span></button></div></main></header>
-<main><section id="ipads"><p class="sub">Every iPad that opens the app shows up here. Changes reach the iPad within a few seconds. Green dot: online now.</p><div class="grid" id="grid"><div class="empty">No iPads yet. Open the app on an iPad.</div></div></section>
-<section id="alerts" hidden><p class="sub">Red: check on the child now. Amber: a note for the nurse or child life. Topics only, never what the child said.</p><div id="list"><div class="empty">No alerts yet.</div></div></section></main>
+.sub{color:var(--mute);margin:6px 0 0;font-size:14.5px}
+.bulk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 2px 10px rgba(46,42,90,.06)}
+.bulk label{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.bulk .sel{color:var(--mute);font-size:14px}
+.bulk .acts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 3px 14px rgba(46,42,90,.07);border:2px solid transparent;transition:border-color .2s}
+.card.picked{border-color:var(--acc)}
+.head{display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:#B9B5D3;flex:none}.on .dot{background:var(--green);box-shadow:0 0 0 4px rgba(46,158,106,.18)}
+.name{flex:1;min-width:0;font:800 19px 'Baloo 2',sans-serif;border:1.5px solid transparent;background:none;color:var(--ink);padding:2px 6px;margin-left:-6px;border-radius:8px}
+.name:hover,.name:focus{border-color:var(--line);outline:none}
+.meta{color:var(--mute);font-size:13px;margin:2px 0 12px 20px}
+.kid{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.kid span{font-size:13px;color:var(--mute);white-space:nowrap}
+.kid input{flex:1;min-width:0;font:700 16px Nunito,sans-serif;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.path{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:2px 0 14px}
+.path::before{content:"";position:absolute;left:8%;right:8%;top:15px;height:4px;border-radius:2px;background:var(--line)}
+.stop{position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mute);font:600 11.5px/1.15 Nunito,sans-serif;text-align:center}
+.stop i{width:34px;height:34px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font:800 14px 'Baloo 2';font-style:normal;color:var(--mute);transition:all .2s}
+.stop.done i{background:var(--done);border-color:var(--done);color:#fff}
+.stop.cur i{background:var(--acc);border-color:var(--acc);color:#fff;transform:scale(1.15);box-shadow:0 0 0 5px var(--acc-soft)}
+.stop.cur{color:var(--ink);font-weight:800}
+.row{display:flex;gap:8px}
+.btn{border:0;border-radius:14px;padding:12px 14px;white-space:nowrap;font:800 15px Nunito,sans-serif;cursor:pointer;background:var(--acc-soft);color:var(--ink);transition:transform .1s}
+.btn:active{transform:scale(.97)}.btn.big{flex:1;background:var(--acc);color:#fff;font-size:16px}
+.btn.soon{background:var(--amber-soft)}.btn.soon.lit{background:var(--amber);color:#fff}
+.btn.reset{background:none;color:var(--mute);border:1.5px solid var(--line)}
+.btn.start{flex:1;background:var(--green);color:#fff}
+.waitbox{background:var(--green-soft);border-radius:16px;padding:14px;margin-bottom:4px}
+.waitbox p{margin:0 0 10px;font-weight:700}
+.waitbox .row input{flex:1;min-width:0;font:700 16px Nunito,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px;padding:4px}
+.empty{color:var(--mute);background:var(--card);border-radius:18px;padding:28px;text-align:center;margin-top:14px}
+.alert{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px;margin-top:8px}
+.ad{width:12px;height:12px;border-radius:50%;flex:none}.u .ad{background:var(--red);box-shadow:0 0 0 4px rgba(229,83,59,.18)}.n .ad{background:var(--amber)}
+.at{font-weight:800}.am{color:var(--mute);font-size:13px}.time{margin-left:auto;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-weight:700;font-size:14.5px;opacity:0;transition:opacity .2s;z-index:9}.toast.show{opacity:1}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.bulk .acts{margin-left:0;width:100%}.bulk .acts .btn{flex:1}}
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="top"><h1>Waypoint staff</h1>
+    <div class="tabs"><button class="tab on" data-v="ipads">iPads</button><button class="tab" data-v="alerts">Alerts<span class="badge" id="ab" hidden></span></button></div></div>
+  <div id="ipadsHead">
+    <p class="sub">Tap a step to move that child's path. Changes show on the iPad in a few seconds.</p>
+    <div class="bulk" id="bulk" hidden>
+      <label><input type="checkbox" id="all"> Select all</label><span class="sel" id="selN"></span>
+      <div class="acts"><button class="btn big" id="bNext">Next step for selected</button><button class="btn reset" id="bReset">Reset selected</button></div>
+    </div>
+  </div>
+</header>
+<section id="ipads"><div class="grid" id="grid"></div><div class="empty" id="none" hidden>No iPads yet. Open the Waypoint app on an iPad and it shows up here.</div></section>
+<section id="alerts" hidden><p class="sub">Red: check on the child now. Amber: a note for the nurse or child life. Topics only, never what the child said.</p><div id="list"></div></section>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 const API='https://bakqtwhbbtgyfaxyhtva.supabase.co/functions/v1/staff';
 let CODE=(new URLSearchParams(location.hash.slice(1)).get('code'))||(()=>{try{return localStorage.getItem('wpStaffCode')||''}catch(e){return ''}})();
 if(location.hash.includes('code=')){try{localStorage.setItem('wpStaffCode',CODE)}catch(e){};history.replaceState(null,'',location.pathname)}
-
-const STEPS=['Coming in','Nurse check','Waiting for the doctor','Doctor says hi','Maybe a test','Home time'];
-const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STEPS=['Coming in','Nurse check','Waiting for doctor','Doctor says hi','Maybe a test','Home time'];
+const picked=new Set();
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const api=(q,body)=>fetch(API+'?code='+encodeURIComponent(CODE)+q,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'}).then(r=>r.json());
-let toastT;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200)}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));['ipads','alerts'].forEach(v=>document.getElementById(v).hidden=v!==b.dataset.v)});
-async function act(body,msg){try{const r=await api('',body);if(r.error)throw r.error;toast(msg);loadT()}catch(err){toast('Could not save. Try again.')}}
-function card(t){const d=document.createElement('div');d.className='card';d.dataset.id=t.id;d.innerHTML=
-'<div class="top"><span class="st"></span><input class="name" maxlength="40" aria-label="iPad name"><button class="x" title="Remove this iPad from the list">Remove</button></div>'+
-'<div class="meta"></div><label>Child\'s first name</label><input class="child" maxlength="40" placeholder="First name only">'+
-'<label>Visit step</label><div class="steps">'+STEPS.map((s,i)=>'<button data-s="'+i+'">'+s+'</button>').join('')+'</div>'+
-'<div class="row"><button class="btn soon">Almost your turn</button><button class="btn go">Doctor is ready</button></div>';
-const q=s=>d.querySelector(s);
-const save=(f,el)=>{const v=el.value.trim();if(!v||v===el.dataset.v)return;act({action:'update',id:t.id,[f]:v},f==='label'?'iPad renamed':'Name updated')};
-q('.name').onchange=ev=>save('label',ev.target);q('.child').onchange=ev=>save('child_name',ev.target);
-q('.name').onkeydown=q('.child').onkeydown=ev=>{if(ev.key==='Enter')ev.target.blur()};
-d.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>act({action:'update',id:t.id,step:+b.dataset.s},'Moved to '+STEPS[b.dataset.s]));
-q('.soon').onclick=()=>act({action:'soon',id:t.id},'Sent: almost your turn');
-q('.go').onclick=()=>act({action:'ping',id:t.id},'Sent: the doctor is ready');
-q('.x').onclick=()=>{if(confirm('Remove '+(q('.name').value||'this iPad')+' from the list? It comes back if the app opens again.'))act({action:'forget',id:t.id},'Removed')};
-return d}
-function fill(d,t){const q=s=>d.querySelector(s);d.classList.toggle('on',t.online);
-for(const[s,v]of[['.name',t.label],['.child',t.child_name]]){const el=q(s);el.dataset.v=v;if(document.activeElement!==el)el.value=v}
-q('.meta').textContent=(t.online?'Online':'Last seen '+t.seen)+(t.buddy?' · buddy '+t.buddy:'')+(t.app_version?' · app '+t.app_version:'');
-d.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('cur',+b.dataset.s===t.step));
-q('.soon').classList.toggle('lit',t.soon_step===t.step);q('.go').disabled=false}
-function askCode(msg){document.getElementById('grid').innerHTML='<div class="empty">Open this page from your Waypoint staff link.</div>'}
-async function loadT(){try{const r=await api('&json=tablets');const g=document.getElementById('grid');
-if(!Array.isArray(r)){askCode();return}
-if(!r.length){g.innerHTML='<div class="empty">No iPads yet. Open the app on an iPad.</div>';return}
-const have=new Map([...g.querySelectorAll('.card')].map(c=>[c.dataset.id,c]));g.querySelector('.empty')?.remove();
-r.forEach(t=>{let d=have.get(t.id);if(!d){d=card(t);g.appendChild(d)}have.delete(t.id);fill(d,t)});have.forEach(c=>c.remove())}catch(err){}}
-async function loadA(){try{const a0=await api('&json=alerts');if(!Array.isArray(a0))return;const a=a0.reverse();const el=document.getElementById('list');const u=a.filter(x=>x.level==='urgent'&&x.recent).length;
-const b=document.getElementById('ab');b.hidden=!u;b.textContent=u;
-if(!a.length){el.innerHTML='<div class="empty">No alerts yet.</div>';return}
-el.innerHTML=a.map(x=>'<div class="a '+(x.level==='urgent'?'u':'n')+'"><span class="dot"></span><div><div class="t">'+e(x.title)+'</div><div class="m">'+(x.level==='urgent'?'Urgent: check on the child now':'Note')+' · '+e(x.tablet)+' · '+e(x.step)+' · with '+e(x.buddy)+'</div></div><span class="time">'+e(x.at)+'</span></div>').join('')}catch(err){}}
-loadT();loadA();setInterval(loadT,3000);setInterval(loadA,4000);
+let tT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),2200)};
+async function act(body,msg){try{const r=await api('',body);if(r.error)throw r.error;toast(msg);load()}catch(e){toast('Could not save. Try again.')}}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));const v=b.dataset.v;$('#ipads').hidden=v!=='ipads';$('#ipadsHead').hidden=v!=='ipads';$('#alerts').hidden=v!=='alerts'});
+
+function card(t){
+  const d=document.createElement('div');d.className='card';d.dataset.id=t.id;
+  d.innerHTML=`<div class="head"><input type="checkbox" class="pick" aria-label="Select"><span class="dot"></span><input class="name" maxlength="40" aria-label="iPad name"><button class="x" title="Remove from list">Remove</button></div>
+  <div class="meta"></div>
+  <div class="waitbox"><p>Waiting to start. Type the child's first name, then Start.</p><div class="row"><input class="startname" maxlength="20" placeholder="First name (blank = Mia)"><button class="btn start">Start</button></div></div>
+  <div class="live"><div class="kid"><span>Child</span><input class="child" maxlength="20" placeholder="First name"></div>
+  <div class="path">${STEPS.map((s,i)=>`<button class="stop" data-s="${i}"><i>${i+1}</i>${s}</button>`).join('')}</div>
+  <div class="row"><button class="btn big next">Next step</button><button class="btn soon">Almost your turn</button><button class="btn reset">Reset</button></div></div>`;
+  const q=s=>d.querySelector(s), id=t.id;
+  q('.pick').onchange=e=>{e.target.checked?picked.add(id):picked.delete(id);syncBulk()};
+  const save=(f,el)=>{const v=el.value.trim();if(!v||v===el.dataset.v)return;act({action:'update',id,[f]:v},f==='label'?'iPad renamed':'Name updated')};
+  q('.name').onchange=e=>save('label',e.target);q('.child').onchange=e=>save('child_name',e.target);
+  d.querySelectorAll('input.name,input.child,input.startname').forEach(el=>el.onkeydown=e=>{if(e.key==='Enter'){if(el.classList.contains('startname'))q('.start').click();else el.blur()}});
+  d.querySelectorAll('.stop').forEach(b=>b.onclick=()=>act({action:'update',id,step:+b.dataset.s},'Moved to '+STEPS[b.dataset.s]));
+  q('.next').onclick=()=>act({action:'next',id},'Moved to the next step');
+  q('.soon').onclick=()=>act({action:'soon',id},'Sent: almost your turn');
+  q('.reset').onclick=()=>{if(confirm('Reset '+(q('.name').value||'this iPad')+'? It shows a waiting screen until you press Start.'))act({action:'reset',id},'Reset. The iPad is waiting.')};
+  q('.start').onclick=()=>{const n=q('.startname').value.trim();act({action:'start',id,child_name:n},'Started for '+(n||'Mia'));q('.startname').value=''};
+  q('.x').onclick=()=>{if(confirm('Remove '+(q('.name').value||'this iPad')+' from the list? It comes back if the app opens again.'))act({action:'forget',id},'Removed')};
+  return d;
+}
+function fill(d,t){
+  const q=s=>d.querySelector(s);
+  d.classList.toggle('on',t.online);d.classList.toggle('picked',picked.has(t.id));q('.pick').checked=picked.has(t.id);
+  for(const[s,v]of[['.name',t.label],['.child',t.child_name]]){const el=q(s);el.dataset.v=v;if(document.activeElement!==el)el.value=v}
+  q('.meta').textContent=(t.waiting?'Waiting to start · ':'')+(t.online?'Online':'Offline, last seen '+t.seen)+(t.buddy&&!t.waiting?' · with '+t.buddy[0].toUpperCase()+t.buddy.slice(1):'');
+  q('.waitbox').hidden=!t.waiting;q('.live').hidden=!!t.waiting;
+  d.querySelectorAll('.stop').forEach(b=>{const s=+b.dataset.s;b.classList.toggle('cur',s===t.step);b.classList.toggle('done',s<t.step)});
+  q('.next').disabled=t.step>=5;q('.next').style.opacity=t.step>=5?.5:1;
+  q('.soon').classList.toggle('lit',t.soon_step===t.step);
+}
+function syncBulk(){const n=picked.size;$('#selN').textContent=n?n+' selected':'Tick iPads to move them together';$('#all').checked=n>0&&n===document.querySelectorAll('.card').length;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('picked',picked.has(c.dataset.id)))}
+$('#all').onchange=e=>{document.querySelectorAll('.card').forEach(c=>{e.target.checked?picked.add(c.dataset.id):picked.delete(c.dataset.id);c.querySelector('.pick').checked=e.target.checked});syncBulk()};
+$('#bNext').onclick=()=>{if(!picked.size)return toast('Tick one or more iPads first');act({action:'next',ids:[...picked]},'Moved '+picked.size+' iPad'+(picked.size>1?'s':'')+' to the next step')};
+$('#bReset').onclick=()=>{if(!picked.size)return toast('Tick one or more iPads first');if(confirm('Reset '+picked.size+' iPad'+(picked.size>1?'s':'')+'?'))act({action:'reset',ids:[...picked]},'Reset. Waiting to start.')};
+
+async function load(){
+  try{const r=await api('&json=tablets');const g=$('#grid');
+    if(!Array.isArray(r)){g.innerHTML='';$('#none').hidden=false;$('#none').textContent='Open this page from your Waypoint staff link.';$('#bulk').hidden=true;return}
+    $('#none').hidden=r.length>0;$('#none').textContent='No iPads yet. Open the Waypoint app on an iPad and it shows up here.';$('#bulk').hidden=r.length<2;
+    const have=new Map([...g.querySelectorAll('.card')].map(c=>[c.dataset.id,c]));
+    r.forEach(t=>{let d=have.get(t.id);if(!d){d=card(t);g.appendChild(d)}have.delete(t.id);fill(d,t)});
+    have.forEach((c,id)=>{c.remove();picked.delete(id)});syncBulk();
+  }catch(e){}
+}
+async function loadA(){try{const a0=await api('&json=alerts');if(!Array.isArray(a0))return;const a=a0.reverse();const u=a.filter(x=>x.level==='urgent'&&x.recent).length;const b=$('#ab');b.hidden=!u;b.textContent=u;
+  $('#list').innerHTML=a.length?a.map(x=>`<div class="alert ${x.level==='urgent'?'u':'n'}"><span class="ad"></span><div><div class="at">${esc(x.title)}</div><div class="am">${x.level==='urgent'?'Urgent: check on the child now':'Note'} · ${esc(x.tablet)} · ${esc(x.step)} · with ${esc(x.buddy)}</div></div><span class="time">${esc(x.at)}</span></div>`).join(''):'<div class="empty">No alerts yet.</div>'}catch(e){}}
+load();loadA();setInterval(load,3000);setInterval(loadA,5000);
 </script></body></html>
