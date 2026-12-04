@@ -47,6 +47,8 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:point
 .waitbox{background:var(--green-soft);border-radius:16px;padding:14px;margin-bottom:4px}
 .waitbox p{margin:0 0 10px;font-weight:700}
 .waitbox .row input{flex:1;min-width:0;font:700 16px Nunito,sans-serif;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.use{flex:none;font:800 12px Nunito,sans-serif;color:#fff;background:var(--green);border-radius:999px;padding:3px 9px;letter-spacing:.2px}
+.grid .sep{grid-column:1/-1;color:var(--mute);font-weight:800;font-size:13px;margin:6px 2px -4px;text-transform:uppercase;letter-spacing:.6px}
 .x{border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px;padding:4px}
 .empty{color:var(--mute);background:var(--card);border-radius:18px;padding:28px;text-align:center;margin-top:14px}
 .alert{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px;margin-top:8px}
@@ -59,7 +61,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:point
   .top{flex-wrap:nowrap;gap:8px}h1{font-size:21px;white-space:nowrap}
   .tabs{padding:4px}.tab{padding:7px 12px;font-size:14px}
   #ipadsHead .sub{display:none}#alerts .sub{font-size:13.5px}
-  .grid{grid-template-columns:1fr;gap:12px;margin-top:6px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:6px}
   .card{padding:14px;border-radius:18px}
   .meta{margin:2px 0 10px 0}
   .stop{font-size:11px}.stop i{width:32px;height:32px}
@@ -103,7 +105,7 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelect
 
 function card(t){
   const d=document.createElement('div');d.className='card';d.dataset.id=t.id;
-  d.innerHTML=`<div class="head"><input type="checkbox" class="pick" aria-label="Select"><span class="dot"></span><input class="name" maxlength="40" aria-label="iPad name"><button class="x" title="Remove from list">Remove</button></div>
+  d.innerHTML=`<div class="head"><input type="checkbox" class="pick" aria-label="Select"><span class="dot"></span><input class="name" maxlength="40" aria-label="iPad name"><span class="use" hidden>In use</span><button class="x" title="Remove from list">Remove</button></div>
   <div class="meta"></div>
   <div class="waitbox"><p>Waiting to start. Type the child's first name, then Start.</p><div class="row"><input class="startname" maxlength="20" placeholder="First name (blank = Mia)"><button class="btn start">Start</button></div></div>
   <div class="live"><div class="kid"><span>Child</span><input class="child" maxlength="20" placeholder="First name"></div>
@@ -127,7 +129,7 @@ function fill(d,t){
   d.classList.toggle('on',t.online);d.classList.toggle('picked',picked.has(t.id));q('.pick').checked=picked.has(t.id);
   for(const[s,v]of[['.name',t.label],['.child',t.child_name]]){const el=q(s);el.dataset.v=v;if(document.activeElement!==el)el.value=v}
   q('.meta').textContent=(t.waiting?'Waiting to start · ':'')+(t.online?'Online':'Offline, last seen '+t.seen)+(t.buddy&&!t.waiting?' · with '+t.buddy[0].toUpperCase()+t.buddy.slice(1):'')+(!t.waiting&&t.online&&t.screen==='hello'?' · on the welcome screen (step shows when they reach the path)':'');
-  q('.waitbox').hidden=!t.waiting;q('.live').hidden=!!t.waiting;
+  q('.waitbox').hidden=!t.waiting;q('.live').hidden=!!t.waiting;q('.use').hidden=!!t.waiting;
   d.querySelectorAll('.stop').forEach(b=>{const s=+b.dataset.s;b.classList.toggle('cur',s===t.step);b.classList.toggle('done',s<t.step)});
   q('.next').disabled=t.step>=5;q('.next').style.opacity=t.step>=5?.5:1;
   q('.soon').classList.toggle('lit',t.soon_step===t.step);
@@ -151,7 +153,15 @@ async function load(){
     $('#none').hidden=r.length>0;$('#none').textContent='No iPads yet. Open the Waypoint app on an iPad and it shows up here.';$('#bulk').hidden=r.length<2;
     const have=new Map([...g.querySelectorAll('.card')].map(c=>[c.dataset.id,c]));
     r.forEach(t=>{let d=have.get(t.id);if(!d){d=card(t);g.appendChild(d)}have.delete(t.id);fill(d,t)});
-    have.forEach((c,id)=>{c.remove();picked.delete(id)});syncBulk();
+    have.forEach((c,id)=>{c.remove();picked.delete(id)});
+    // iPads in use (started) are pinned to the top; waiting ones below.
+    const use=r.filter(t=>!t.waiting), wait=r.filter(t=>t.waiting);
+    const want=[];if(use.length&&wait.length)want.push('sep:In use ('+use.length+')');use.forEach(t=>want.push(t.id));if(use.length&&wait.length)want.push('sep:Waiting to start ('+wait.length+')');wait.forEach(t=>want.push(t.id));
+    const now=[...g.children].map(c=>c.classList.contains('sep')?'sep:'+c.textContent:c.dataset.id);
+    if(now.join('|')!==want.join('|')){const cards=new Map([...g.querySelectorAll('.card')].map(c=>[c.dataset.id,c]));g.querySelectorAll('.sep').forEach(e=>e.remove());
+      want.forEach(k=>{if(k.startsWith('sep:')){const e=document.createElement('div');e.className='sep';e.textContent=k.slice(4);g.appendChild(e)}else g.appendChild(cards.get(k))});
+      if(document.activeElement&&document.activeElement.blur&&!document.activeElement.isConnected)document.activeElement.blur()}
+    syncBulk();
   }catch(e){}
 }
 async function loadA(){try{const a0=await api('&json=alerts');if(!Array.isArray(a0))return;const a=a0.reverse();const u=a.filter(x=>x.level==='urgent'&&x.recent).length;const b=$('#ab');b.hidden=!u;b.textContent=u;
