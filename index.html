@@ -63,7 +63,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc);cursor:point
     <p class="sub">Tap a step to move that child's path. Changes show on the iPad in a few seconds.</p>
     <div class="bulk" id="bulk" hidden>
       <label><input type="checkbox" id="all"> Select all</label><span class="sel" id="selN"></span>
-      <div class="acts"><button class="btn big" id="bNext">Next step for selected</button><button class="btn reset" id="bReset">Reset selected</button></div>
+      <div class="acts"><button class="btn start" id="bStart">Start selected</button><button class="btn big" id="bNext">Next step for selected</button><button class="btn reset" id="bReset">Reset selected</button></div>
     </div>
   </div>
 </header>
@@ -118,6 +118,14 @@ function fill(d,t){
 function syncBulk(){const n=picked.size;$('#selN').textContent=n?n+' selected':'Tick iPads to move them together';$('#all').checked=n>0&&n===document.querySelectorAll('.card').length;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('picked',picked.has(c.dataset.id)))}
 $('#all').onchange=e=>{document.querySelectorAll('.card').forEach(c=>{e.target.checked?picked.add(c.dataset.id):picked.delete(c.dataset.id);c.querySelector('.pick').checked=e.target.checked});syncBulk()};
 $('#bNext').onclick=()=>{if(!picked.size)return toast('Tick one or more iPads first');act({action:'next',ids:[...picked]},'Moved '+picked.size+' iPad'+(picked.size>1?'s':'')+' to the next step')};
+// Start several waiting iPads at once: each one gets the name typed in its own box (blank = Mia).
+$('#bStart').onclick=async()=>{
+  if(!picked.size)return toast('Tick one or more iPads first');
+  const cards=[...document.querySelectorAll('.card')].filter(c=>picked.has(c.dataset.id)&&!c.querySelector('.waitbox').hidden);
+  if(!cards.length)return toast('None of the ticked iPads is waiting to start');
+  const jobs=cards.map(c=>{const inp=c.querySelector('.startname'),n=inp.value.trim();return api('',{action:'start',id:c.dataset.id,child_name:n}).then(r=>{if(r.error)throw r.error;inp.value='';return n||'Mia'})});
+  const res=await Promise.allSettled(jobs);const ok=res.filter(r=>r.status==='fulfilled').map(r=>r.value);const bad=res.length-ok.length;
+  toast(bad?('Started '+ok.length+', '+bad+' failed. Try again.'):('Started '+ok.length+' iPad'+(ok.length>1?'s':'')+': '+ok.join(', ')));load()};
 $('#bReset').onclick=()=>{if(!picked.size)return toast('Tick one or more iPads first');if(confirm('Reset '+picked.size+' iPad'+(picked.size>1?'s':'')+'?'))act({action:'reset',ids:[...picked]},'Reset. Waiting to start.')};
 
 async function load(){
